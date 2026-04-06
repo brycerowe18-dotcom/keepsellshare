@@ -1,1 +1,750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="KeepSellShare">
+<meta name="theme-color" content="#5B4FE8">
+<title>KeepSellShare</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overscroll-behavior:none}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f5f4ff;color:#1a1a1a}
+.screen{min-height:100vh;max-width:480px;margin:0 auto;display:flex;flex-direction:column}
+.hidden{display:none!important}
+.logo-row{display:flex;align-items:center;gap:12px;margin-bottom:2rem}
+.logo-mark{width:48px;height:48px;background:#5B4FE8;border-radius:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.logo-mark svg{width:26px;height:26px;fill:#fff}
+.logo-name{font-size:20px;font-weight:800;color:#5B4FE8}
+.logo-sub{font-size:11px;color:#a89ff5;font-weight:500}
+.btn{width:100%;border:none;border-radius:16px;padding:1.1rem;font-size:17px;font-weight:700;cursor:pointer;transition:transform .1s;display:flex;align-items:center;justify-content:center;gap:8px}
+.btn:active{transform:scale(0.97)}
+.btn-purple{background:#5B4FE8;color:#fff}
+.btn-purple:hover{background:#4d43d4}
+.btn-outline{background:transparent;color:#666;border:1.5px solid #ddd;margin-top:.75rem}
+.btn-outline:hover{background:#f5f5f5}
+.back-btn{background:none;border:none;font-size:15px;color:#888;cursor:pointer;padding:0;margin-bottom:1.5rem;display:flex;align-items:center;gap:6px}
+/* HOME */
+.home-wrap{background:#fff;padding:2rem 1.5rem 3rem;min-height:100vh}
+.home-wrap h1{font-size:30px;font-weight:900;line-height:1.15;margin-bottom:.85rem;letter-spacing:-.03em}
+.h1-k{color:#5B4FE8}.h1-s{color:#FF6B6B}.h1-sh{color:#1DB87A}
+.home-wrap .sub{font-size:16px;color:#555;line-height:1.65;margin-bottom:1.75rem}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:1.75rem}
+.pill{font-size:12px;font-weight:600;padding:5px 12px;border-radius:20px}
+.pill-p{background:#f0eeff;color:#5B4FE8}
+.pill-r{background:#fff0ef;color:#e05050}
+.pill-g{background:#e6faf2;color:#0e8a54}
+.stat-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:1.75rem}
+.stat-card{border-radius:16px;padding:1rem}
+.sc-p{background:#f0eeff}.sc-r{background:#fff0ef}
+.stat-num{font-size:26px;font-weight:800}
+.sc-p .stat-num{color:#5B4FE8}.sc-r .stat-num{color:#e05050}
+.stat-lbl{font-size:12px;color:#666;margin-top:3px;line-height:1.3}
+.trust-row{display:flex;align-items:center;gap:6px;margin-top:.85rem;font-size:12px;color:#aaa}
+.trust-dot{width:6px;height:6px;border-radius:50%;background:#5B4FE8}
+/* CATEGORY */
+.cat-wrap{background:#f5f4ff;padding:1.5rem;min-height:100vh}
+.screen-title{font-size:22px;font-weight:800;color:#1a1a1a;margin-bottom:.4rem}
+.screen-sub{font-size:15px;color:#666;line-height:1.55}
+.cat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:1rem}
+.cat-card{background:#fff;border-radius:18px;padding:1.2rem 1rem;text-align:center;cursor:pointer;border:2px solid transparent;transition:border-color .15s,transform .1s}
+.cat-card:active{transform:scale(0.97);border-color:#5B4FE8}
+.cat-card.baby{border-color:#FFD6D6}
+.cat-icon{font-size:32px;margin-bottom:.5rem;display:block}
+.cat-name{font-size:14px;font-weight:700;color:#1a1a1a}
+.cat-hint{font-size:11px;color:#aaa;margin-top:2px}
+/* SCANNER */
+.scan-wrap{background:#f5f4ff;padding:1.5rem;min-height:100vh}
+.scan-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:.85rem}
+.cat-badge{display:inline-flex;align-items:center;gap:6px;background:#ede9ff;color:#5B4FE8;font-size:13px;font-weight:700;padding:5px 14px;border-radius:20px;margin-bottom:.85rem}
+.cat-badge.baby{background:#fff0ef;color:#e05050}
+.running-total{display:none;align-items:center;gap:6px;background:#5B4FE8;color:#fff;font-size:13px;font-weight:700;padding:5px 14px;border-radius:20px}
+.running-total.on{display:flex}
+.free-bar{background:#fff;border-radius:12px;padding:.7rem 1rem;margin-bottom:1rem;display:flex;align-items:center;justify-content:space-between}
+.free-lbl{font-size:13px;color:#555;font-weight:500}
+.free-lbl span{color:#5B4FE8;font-weight:700}
+.fdots{display:flex;gap:5px}
+.fdot{width:10px;height:10px;border-radius:50%;background:#ede9ff;border:1.5px solid #c4beff;transition:background .3s}
+.fdot.used{background:#5B4FE8;border-color:#5B4FE8}
+.upload-zone{background:#fff;border:2.5px dashed #ddd;border-radius:22px;padding:2.5rem 1.5rem;text-align:center;cursor:pointer;position:relative;margin-bottom:1rem;overflow:hidden;transition:border-color .2s}
+.upload-zone:hover{border-color:#5B4FE8}
+.upload-zone.has-image{border-style:solid;border-color:#5B4FE8;padding:0}
+.upload-zone img{width:100%;display:block;border-radius:19px;max-height:300px;object-fit:cover}
+#fileInput{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.upload-title{font-size:17px;font-weight:600;color:#333;margin-bottom:.35rem;margin-top:.75rem}
+.upload-hint{font-size:13px;color:#bbb}
+.scan-overlay{position:absolute;inset:0;pointer-events:none;border-radius:19px;overflow:hidden;display:none}
+.scan-overlay.active{display:block}
+.scan-line{position:absolute;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,#5B4FE8 30%,#a89ff5 50%,#5B4FE8 70%,transparent);animation:scanDown 1.6s ease-in-out infinite}
+.sc{position:absolute;width:28px;height:28px;border-color:#5B4FE8;border-style:solid;border-width:0}
+.sc.tl{top:12px;left:12px;border-top-width:3px;border-left-width:3px;border-radius:4px 0 0 0}
+.sc.tr{top:12px;right:12px;border-top-width:3px;border-right-width:3px;border-radius:0 4px 0 0}
+.sc.bl{bottom:12px;left:12px;border-bottom-width:3px;border-left-width:3px;border-radius:0 0 0 4px}
+.sc.br{bottom:12px;right:12px;border-bottom-width:3px;border-right-width:3px;border-radius:0 0 4px 0}
+@keyframes scanDown{0%{top:0;opacity:0}5%{opacity:1}95%{opacity:1}100%{top:100%;opacity:0}}
+.scan-status{text-align:center;padding:1rem 0 .5rem;display:none}
+.scan-status.active{display:block}
+.scan-status p{font-size:15px;color:#444;font-weight:600}
+.scan-status small{font-size:12px;color:#aaa}
+.btn-analyze{background:#5B4FE8;color:#fff;margin-top:0}
+.btn-analyze:disabled{background:#c4beff;cursor:not-allowed;transform:none}
+/* RESULT */
+.result-wrap{background:#f5f4ff;padding:1.5rem;min-height:100vh}
+.dec-card{border-radius:20px;padding:1.4rem;margin-bottom:1rem;animation:slideUp .3s ease-out}
+.dec-card.sell{background:linear-gradient(135deg,#fff0ef,#ffe4e1)}
+.dec-card.donate{background:linear-gradient(135deg,#e6faf2,#d0f5e5)}
+.dec-card.pass{background:linear-gradient(135deg,#f0eeff,#e4dfff)}
+.dec-card.keep{background:linear-gradient(135deg,#fffbea,#fff3c4)}
+.dec-card.trash{background:linear-gradient(135deg,#f5f5f5,#ebebeb)}
+@keyframes slideUp{from{transform:translateY(20px);opacity:0}to{transform:translateY(0);opacity:1}}
+.dec-header{display:flex;align-items:center;gap:10px;margin-bottom:.65rem}
+.dec-pill{font-size:11px;font-weight:800;padding:4px 14px;border-radius:20px;text-transform:uppercase;letter-spacing:.08em;flex-shrink:0}
+.dec-pill.sell{background:#FF6B6B;color:#fff}
+.dec-pill.donate{background:#1DB87A;color:#fff}
+.dec-pill.pass{background:#5B4FE8;color:#fff}
+.dec-pill.keep{background:#F5A623;color:#fff}
+.dec-pill.trash{background:#999;color:#fff}
+.dec-name{font-size:19px;font-weight:800;line-height:1.25}
+.dec-reason{font-size:14px;color:#444;line-height:1.6}
+.baby-badge{display:inline-flex;align-items:center;gap:5px;background:#fff0ef;color:#e05050;font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;margin-bottom:.65rem}
+.detail-card{background:#fff;border-radius:18px;padding:1.15rem 1.25rem;margin-bottom:.85rem}
+.dlabel{font-size:11px;color:#aaa;font-weight:700;text-transform:uppercase;letter-spacing:.07em;margin-bottom:6px}
+.dval{font-size:16px;font-weight:700;color:#1a1a1a}
+.dsub{font-size:13px;color:#666;margin-top:4px;line-height:1.5}
+.dlink{font-size:13px;color:#5B4FE8;margin-top:6px;font-weight:600;display:block}
+.price-big{font-size:38px;font-weight:900;color:#FF6B6B;letter-spacing:-.03em;line-height:1}
+.listing-box{background:#f5f4ff;border-radius:12px;padding:.9rem;margin-top:.75rem;font-size:13px;color:#444;line-height:1.6}
+.listing-box strong{display:block;font-size:14px;color:#1a1a1a;margin-bottom:.3rem;font-weight:700}
+.btn-copy{background:#fff;color:#5B4FE8;border:1.5px solid #c4beff;margin-top:.6rem;font-size:14px;padding:.7rem}
+.btn-copy.done{background:#f0eeff;color:#5B4FE8}
+.pass-card{background:#f0eeff;border-radius:18px;padding:1.15rem 1.25rem;margin-bottom:.85rem}
+.pass-to{font-size:22px;font-weight:800;color:#5B4FE8;margin-bottom:.35rem}
+.pass-note{font-size:14px;color:#555;line-height:1.55}
+.result-actions{margin-top:1rem;display:flex;flex-direction:column;gap:.6rem}
+/* PAYWALL */
+.pw-wrap{background:#fff;padding:2rem 1.5rem 3rem;min-height:100vh}
+.pw-eyebrow{font-size:13px;font-weight:700;color:#5B4FE8;text-transform:uppercase;letter-spacing:.07em;margin-bottom:.5rem}
+.pw-wrap h2{font-size:26px;font-weight:900;line-height:1.25;margin-bottom:.75rem}
+.pw-wrap p{font-size:15px;color:#555;line-height:1.65;margin-bottom:1.25rem}
+.found-hero{background:linear-gradient(135deg,#5B4FE8,#7B6FF5);border-radius:20px;padding:1.5rem;margin-bottom:1.5rem;text-align:center;color:#fff}
+.fh-num{font-size:52px;font-weight:900;letter-spacing:-.03em;line-height:1}
+.fh-lbl{font-size:14px;opacity:.8;margin-top:6px}
+.price-block{text-align:center;margin-bottom:1.5rem}
+.price-main{font-size:52px;font-weight:900;color:#1a1a1a;letter-spacing:-.03em}
+.price-period{font-size:15px;color:#aaa;display:block;margin-top:.2rem}
+.feature-list{margin-bottom:1.75rem}
+.fi{display:flex;align-items:center;gap:12px;padding:.55rem 0;border-bottom:.5px solid #f5f5f5;font-size:15px;color:#333}
+.fi:last-child{border-bottom:none}
+.fck{width:22px;height:22px;background:#f0eeff;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:11px;font-weight:800;color:#5B4FE8}
+.upg-note{font-size:12px;color:#aaa;text-align:center;margin-top:.6rem}
+/* SUMMARY */
+.sum-wrap{background:#f5f4ff;padding:1.5rem;min-height:100vh}
+.sum-hero{background:linear-gradient(135deg,#5B4FE8,#7B6FF5);border-radius:22px;padding:2rem;margin-bottom:1.25rem;text-align:center}
+.sum-total{font-size:56px;font-weight:900;color:#fff;letter-spacing:-.03em;line-height:1}
+.sum-label{font-size:14px;color:#c4beff;margin-top:8px;font-weight:500}
+.sum-meta{font-size:13px;color:#c4beff;margin-top:.35rem;opacity:.75}
+.bucket-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:1.25rem}
+.bucket{background:#fff;border-radius:14px;padding:.85rem .5rem;text-align:center}
+.bn{font-size:24px;font-weight:900}
+.bn.sell{color:#FF6B6B}.bn.donate{color:#1DB87A}.bn.pass{color:#5B4FE8}.bn.keep{color:#F5A623}.bn.trash{color:#aaa}.bn.baby{color:#e05050}
+.bl{font-size:11px;color:#999;margin-top:2px;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.item-list{background:#fff;border-radius:18px;overflow:hidden;margin-bottom:1.25rem}
+.item-row{display:flex;align-items:center;justify-content:space-between;padding:.85rem 1.1rem;border-bottom:.5px solid #f5f5f5}
+.item-row:last-child{border-bottom:none}
+.iname{font-size:14px;font-weight:700}
+.imeta{font-size:12px;color:#aaa;margin-top:2px}
+.ival{font-size:15px;font-weight:800;color:#FF6B6B}
+.idec{font-size:11px;font-weight:700;padding:2px 8px;border-radius:10px;text-transform:uppercase;letter-spacing:.04em}
+.idec.sell{background:#fff0ef;color:#e05050}
+.idec.donate{background:#e6faf2;color:#0e8a54}
+.idec.pass{background:#f0eeff;color:#5B4FE8}
+.idec.keep{background:#fffbea;color:#c47d00}
+.idec.trash{background:#f5f5f5;color:#999}
+.share-card{background:#fff;border-radius:20px;padding:1.5rem;margin-bottom:1.25rem;border:2px solid #ede9ff;text-align:center}
+.sc-brand{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:.85rem}
+.sc-mark{width:28px;height:28px;background:#5B4FE8;border-radius:8px;display:flex;align-items:center;justify-content:center}
+.sc-mark svg{width:16px;height:16px;fill:#fff}
+.sc-name{font-size:14px;font-weight:800;color:#5B4FE8}
+.sc-total{font-size:44px;font-weight:900;color:#5B4FE8;letter-spacing:-.03em;line-height:1;margin-bottom:.25rem}
+.sc-txt{font-size:13px;color:#666}
+.sc-sub{font-size:12px;color:#aaa;margin-top:.25rem}
+.sc-hint{font-size:11px;color:#c4beff;margin-top:.6rem;font-weight:600}
+/* EMAIL SHEET */
+.email-sheet{position:fixed;bottom:0;left:50%;transform:translateX(-50%) translateY(100%);width:100%;max-width:480px;background:#fff;border-radius:24px 24px 0 0;padding:1.75rem 1.5rem 2.5rem;transition:transform .35s cubic-bezier(.32,.72,0,1);z-index:100;box-shadow:0 -4px 40px rgba(0,0,0,.12)}
+.email-sheet.open{transform:translateX(-50%) translateY(0)}
+.sheet-handle{width:36px;height:4px;background:#e0e0e0;border-radius:2px;margin:0 auto 1.25rem}
+.email-sheet h3{font-size:18px;font-weight:800;margin-bottom:.4rem}
+.email-sheet p{font-size:14px;color:#666;line-height:1.55;margin-bottom:1.1rem}
+.email-sheet input{width:100%;padding:.9rem 1rem;border:1.5px solid #ddd;border-radius:14px;font-size:16px;outline:none;margin-bottom:.75rem}
+.email-sheet input:focus{border-color:#5B4FE8}
+.sheet-overlay{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:99;display:none}
+.sheet-overlay.open{display:block}
+/* FLASH */
+.flash{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:#5B4FE8;color:#fff;padding:1.25rem 2rem;border-radius:20px;font-size:18px;font-weight:700;z-index:200;animation:fIn .4s ease-out both,fOut .4s ease-in 1.6s both;pointer-events:none;text-align:center;max-width:320px}
+@keyframes fIn{from{transform:translate(-50%,-50%) scale(.8);opacity:0}to{transform:translate(-50%,-50%) scale(1);opacity:1}}
+@keyframes fOut{from{opacity:1}to{opacity:0}}
+</style>
+</head>
+<body>
 
+<!-- HOME -->
+<div class="screen hidden" id="screenHome">
+<div class="home-wrap">
+  <div class="logo-row">
+    <div class="logo-mark"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+    <div><div class="logo-name">KeepSellShare</div><div class="logo-sub">Keep it, Sell it, or Share it</div></div>
+  </div>
+  <h1><span class="h1-k">Keep</span> it, <span class="h1-s">Sell</span> it,<br>or <span class="h1-sh">Share</span> it.</h1>
+  <p class="sub">Snap a photo of any item. AI tells you exactly what to do with it — and where to do it.</p>
+  <div class="pills">
+    <span class="pill pill-r">Baby clothes &amp; toys</span>
+    <span class="pill pill-p">Moving homes</span>
+    <span class="pill pill-g">Garage cleanout</span>
+    <span class="pill pill-p">Downsizing</span>
+  </div>
+  <div class="stat-row">
+    <div class="stat-card sc-p"><div class="stat-num">3 free</div><div class="stat-lbl">scans to start</div></div>
+    <div class="stat-card sc-r"><div class="stat-num">$400+</div><div class="stat-lbl">avg. value found per session</div></div>
+  </div>
+  <button class="btn btn-purple" onclick="showScreen('screenCategory')" style="margin-top:0">Let's get started</button>
+  <button class="btn btn-outline" onclick="showDemo()">See a quick demo first</button>
+  <div class="trust-row"><div class="trust-dot"></div>Your photos are never stored</div>
+</div>
+</div>
+
+<!-- CATEGORY -->
+<div class="screen hidden" id="screenCategory">
+<div class="cat-wrap">
+  <button class="back-btn" onclick="showScreen('screenHome')">&#8592; Back</button>
+  <div class="screen-title">What are you sorting?</div>
+  <p class="screen-sub">We'll tailor the AI to your situation.</p>
+  <div class="cat-grid">
+    <div class="cat-card baby" onclick="selectCat('Baby &amp; Kids','&#128118;',true)"><span class="cat-icon">&#128118;</span><div class="cat-name">Baby &amp; Kids</div><div class="cat-hint">Clothes, toys, gear</div></div>
+    <div class="cat-card" onclick="selectCat('Moving','&#128230;',false)"><span class="cat-icon">&#128230;</span><div class="cat-name">Moving</div><div class="cat-hint">Full house sort</div></div>
+    <div class="cat-card" onclick="selectCat('Garage','&#127968;',false)"><span class="cat-icon">&#127968;</span><div class="cat-name">Garage</div><div class="cat-hint">Tools, sports, misc</div></div>
+    <div class="cat-card" onclick="selectCat('Bedroom','&#128716;',false)"><span class="cat-icon">&#128716;</span><div class="cat-name">Bedroom</div><div class="cat-hint">Clothes, linens</div></div>
+    <div class="cat-card" onclick="selectCat('Kitchen','&#127859;',false)"><span class="cat-icon">&#127859;</span><div class="cat-name">Kitchen</div><div class="cat-hint">Appliances, dishes</div></div>
+    <div class="cat-card" onclick="selectCat('Living Room','&#128249;',false)"><span class="cat-icon">&#128249;</span><div class="cat-name">Living Room</div><div class="cat-hint">Furniture, decor</div></div>
+    <div class="cat-card" onclick="selectCat('Downsizing','&#127968;',false)"><span class="cat-icon">&#127968;</span><div class="cat-name">Downsizing</div><div class="cat-hint">Full home sort</div></div>
+    <div class="cat-card" onclick="selectCat('Storage','&#128218;',false)"><span class="cat-icon">&#128218;</span><div class="cat-name">Storage</div><div class="cat-hint">Boxes, attic</div></div>
+  </div>
+</div>
+</div>
+
+<!-- SCANNER -->
+<div class="screen hidden" id="screenScan">
+<div class="scan-wrap">
+  <div class="scan-top">
+    <button class="back-btn" style="margin:0" onclick="showScreen('screenCategory')">&#8592; Categories</button>
+    <div class="running-total" id="runningTotal"><span style="opacity:.8;font-weight:500;font-size:12px">found</span><span id="rtAmt">$0</span></div>
+  </div>
+  <div class="cat-badge" id="catBadge">&#128230; Moving</div>
+  <div class="free-bar" id="freeBar">
+    <div class="free-lbl">Free scans: <span id="freeLeft">3</span> left</div>
+    <div class="fdots"><div class="fdot" id="fd1"></div><div class="fdot" id="fd2"></div><div class="fdot" id="fd3"></div></div>
+  </div>
+  <div class="screen-title" style="margin-bottom:.3rem;font-size:20px">Snap a photo</div>
+  <p class="screen-sub" style="margin-bottom:.85rem;font-size:14px">One item at a time gives the best results.</p>
+  <div class="upload-zone" id="uploadZone">
+    <input type="file" id="fileInput" accept="image/*" capture="environment" onchange="handleFile(this)">
+    <div id="uploadPH">
+      <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#ccc" stroke-width="1.2" style="margin-bottom:.5rem"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+      <div class="upload-title">Tap to take a photo</div>
+      <div class="upload-hint">or choose from gallery</div>
+    </div>
+    <img id="previewImg" style="display:none" alt="">
+    <div class="scan-overlay" id="scanOverlay">
+      <div class="scan-line"></div>
+      <div class="sc tl"></div><div class="sc tr"></div><div class="sc bl"></div><div class="sc br"></div>
+    </div>
+  </div>
+  <div class="scan-status" id="scanStatus">
+    <p id="scanMsg">Analyzing your item...</p><small>Takes about 10 seconds</small>
+  </div>
+  <div id="analyzeCtrl">
+    <button class="btn btn-analyze" id="analyzeBtn" disabled onclick="analyzeItem()">Analyze this item</button>
+  </div>
+</div>
+</div>
+
+<!-- RESULT -->
+<div class="screen hidden" id="screenResult">
+<div class="result-wrap">
+  <button class="back-btn" onclick="goBackToScan()">&#8592; Scan again</button>
+  <div id="babyBadge" class="baby-badge hidden">&#128118; Baby / Kids item</div>
+  <div class="dec-card" id="decCard">
+    <div class="dec-header">
+      <span class="dec-pill" id="decPill">SELL</span>
+      <span class="dec-name" id="decName">Item</span>
+    </div>
+    <div class="dec-reason" id="decReason"></div>
+  </div>
+  <div id="sellBlock" class="hidden">
+    <div class="detail-card">
+      <div class="dlabel">Estimated value</div>
+      <div class="price-big" id="priceDisplay">$0</div>
+      <div class="dsub" id="condDisplay"></div>
+    </div>
+    <div class="detail-card">
+      <div class="dlabel">Best place to sell</div>
+      <div class="dval" id="platformDisplay"></div>
+      <div class="dsub" id="platformHint"></div>
+      <div class="listing-box" id="listingBox"></div>
+      <button class="btn btn-copy" id="copyBtn" onclick="copyListing()">Copy listing to clipboard</button>
+    </div>
+  </div>
+  <div id="donateBlock" class="hidden">
+    <div class="detail-card">
+      <div class="dlabel">Where to donate</div>
+      <div class="dval" id="donateOrg"></div>
+      <div class="dsub" id="donateWhy"></div>
+      <a class="dlink" id="donateLink" href="#" target="_blank" rel="noopener" style="display:none"></a>
+    </div>
+  </div>
+  <div id="passBlock" class="hidden">
+    <div class="pass-card">
+      <div class="dlabel">Pass it on to</div>
+      <div class="pass-to" id="passTo"></div>
+      <div class="pass-note" id="passNote"></div>
+    </div>
+    <div class="detail-card" id="buyNothingCard" style="display:none">
+      <div class="dlabel">Free local option</div>
+      <div class="dval">Buy Nothing Groups</div>
+      <div class="dsub">Search Facebook for "Buy Nothing [your city]" — neighbors often need exactly these kinds of items.</div>
+    </div>
+  </div>
+  <div id="keepBlock" class="hidden">
+    <div class="detail-card"><div class="dlabel">Worth keeping</div><div class="dval">Hold onto this one</div><div class="dsub">Some things are worth more than money.</div></div>
+  </div>
+  <div id="trashBlock" class="hidden">
+    <div class="detail-card"><div class="dlabel">Disposal tip</div><div class="dval">Time to let this one go</div><div class="dsub">For electronics or batteries, find free drop-off at <a href="https://earth911.com" target="_blank" style="color:#5B4FE8;font-weight:600">earth911.com</a>.</div></div>
+  </div>
+  <div class="result-actions">
+    <button class="btn btn-purple" id="nextBtn" onclick="addAndContinue()">Add to list &amp; scan another</button>
+    <button class="btn btn-outline" onclick="viewSummary()">View summary</button>
+  </div>
+</div>
+</div>
+
+<!-- PAYWALL -->
+<div class="screen hidden" id="screenPaywall">
+<div class="pw-wrap">
+  <div class="logo-row">
+    <div class="logo-mark"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+    <div class="logo-name">KeepSellShare</div>
+  </div>
+  <div class="pw-eyebrow">Your 3 free scans are done</div>
+  <h2>You found <span id="pwAmt" style="color:#FF6B6B">$0</span> — and you've barely started.</h2>
+  <p>Unlock unlimited scans and sort every item. One-time. No subscription. Ever.</p>
+  <div class="found-hero"><div class="fh-num" id="pwHero">$0</div><div class="fh-lbl">found in just 3 free scans</div></div>
+  <div class="price-block"><div class="price-main">$9.99</div><span class="price-period">one-time · unlimited scans · no subscription</span></div>
+  <div class="feature-list">
+    <div class="fi"><div class="fck">&#10003;</div>Unlimited scans — every room, every item</div>
+    <div class="fi"><div class="fck">&#10003;</div>Upgraded AI with richer results</div>
+    <div class="fi"><div class="fck">&#10003;</div>Pass-to-family routing for baby &amp; kids items</div>
+    <div class="fi"><div class="fck">&#10003;</div>Specific donation centers with map links</div>
+    <div class="fi"><div class="fck">&#10003;</div>Copy-paste listings ready to post</div>
+  </div>
+  <button class="btn btn-purple" onclick="startCheckout()">Unlock for $9.99</button>
+  <button class="btn btn-outline" onclick="viewSummary()">See my free results first</button>
+  <div class="upg-note">Secure payment · Instant unlock · 30-day money back</div>
+</div>
+</div>
+
+<!-- SUMMARY -->
+<div class="screen hidden" id="screenSummary">
+<div class="sum-wrap">
+  <button class="back-btn" onclick="showScreen('screenScan')">&#8592; Keep scanning</button>
+  <div class="sum-hero">
+    <div class="sum-total" id="sumTotal">$0</div>
+    <div class="sum-label">estimated sellable value</div>
+    <div class="sum-meta" id="sumMeta"></div>
+  </div>
+  <div class="bucket-grid">
+    <div class="bucket"><div class="bn sell" id="bSell">0</div><div class="bl">Sell</div></div>
+    <div class="bucket"><div class="bn donate" id="bDonate">0</div><div class="bl">Donate</div></div>
+    <div class="bucket"><div class="bn pass" id="bPass">0</div><div class="bl">Pass on</div></div>
+    <div class="bucket"><div class="bn keep" id="bKeep">0</div><div class="bl">Keep</div></div>
+    <div class="bucket"><div class="bn trash" id="bTrash">0</div><div class="bl">Trash</div></div>
+    <div class="bucket"><div class="bn baby" id="bBaby">0</div><div class="bl">Baby</div></div>
+  </div>
+  <div class="item-list" id="itemList"></div>
+  <div class="share-card">
+    <div class="sc-brand">
+      <div class="sc-mark"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+      <div class="sc-name">KeepSellShare</div>
+    </div>
+    <div class="sc-total" id="scTotal">$0</div>
+    <div class="sc-txt">in sellable items found</div>
+    <div class="sc-sub" id="scRoom"></div>
+    <div class="sc-hint">SCREENSHOT &amp; SHARE THIS</div>
+  </div>
+  <button class="btn btn-purple" onclick="shareResults()">Share my results</button>
+  <button class="btn btn-outline" onclick="showScreen('screenCategory')">Sort another category</button>
+</div>
+</div>
+
+<!-- EMAIL SHEET -->
+<div class="sheet-overlay" id="sheetOverlay" onclick="closeEmail()"></div>
+<div class="email-sheet" id="emailSheet">
+  <div class="sheet-handle"></div>
+  <h3>Want your results emailed?</h3>
+  <p>We'll send a full summary so you can reference it while selling and donating.</p>
+  <input type="email" id="emailInput" placeholder="your@email.com" inputmode="email">
+  <button class="btn btn-purple" onclick="submitEmail()" style="margin-top:0">Send my results</button>
+  <button class="btn btn-outline" onclick="closeEmail()">Skip for now</button>
+</div>
+
+<script>
+const FREE_LIMIT=3;
+const MSGS=['Analyzing your item...','Checking condition and value...','Finding the best option...','Almost there...'];
+let sid=localStorage.getItem('kss_sid')||null;
+let isPaid=localStorage.getItem('kss_paid')==='true';
+let freeUsed=parseInt(localStorage.getItem('kss_free')||'0');
+let currentCat='Moving',isBaby=false;
+let currentImg=null,currentMt='image/jpeg',currentResult=null;
+let items=[];
+let emailDone=localStorage.getItem('kss_ed')==='true';
+
+async function init(){
+  const p=new URLSearchParams(window.location.search);
+  if(p.get('paid')==='true'){
+    const cs=p.get('cs'),s=p.get('sid')||sid;
+    if(cs&&s){try{const r=await fetch('/api/verify/'+cs);const d=await r.json();if(d.paid){isPaid=true;localStorage.setItem('kss_paid','true');}}catch(e){}}
+    history.replaceState({},'','/');
+    if(isPaid)flash('Unlocked! Unlimited scans ready.');
+  }
+  await ensureSid();
+  updateFreeUI();
+  showScreen('screenHome');
+}
+
+async function ensureSid(){
+  try{
+    const r=await fetch('/api/session',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({session_id:sid})});
+    const d=await r.json();
+    sid=d.id;localStorage.setItem('kss_sid',sid);
+    if(d.is_paid){isPaid=true;localStorage.setItem('kss_paid','true');}
+    if(d.scans_used>freeUsed){freeUsed=d.scans_used;localStorage.setItem('kss_free',freeUsed);}
+  }catch(e){
+    if(!sid){sid=crypto.randomUUID();localStorage.setItem('kss_sid',sid);}
+  }
+}
+
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.add('hidden'));
+  document.getElementById(id).classList.remove('hidden');
+  window.scrollTo(0,0);
+}
+
+function selectCat(name,icon,baby){
+  currentCat=name;isBaby=baby;
+  const b=document.getElementById('catBadge');
+  b.innerHTML=icon+' '+name;
+  b.className='cat-badge'+(baby?' baby':'');
+  updateFreeUI();
+  showScreen('screenScan');
+}
+
+function goBackToScan(){resetScanner();showScreen('screenScan');}
+
+function updateFreeUI(){
+  const bar=document.getElementById('freeBar');if(!bar)return;
+  if(isPaid){bar.style.display='none';return;}
+  const rem=Math.max(0,FREE_LIMIT-freeUsed);
+  document.getElementById('freeLeft').textContent=rem;
+  for(let i=1;i<=FREE_LIMIT;i++){
+    const d=document.getElementById('fd'+i);
+    if(d)d.className='fdot'+(i<=freeUsed?' used':'');
+  }
+  const total=items.filter(i=>(i.decision||'').toLowerCase()==='sell')
+    .reduce((s,i)=>s+Math.round(Number(i.suggested_price)||Number(i.estimated_value)||0),0);
+  const rt=document.getElementById('runningTotal');
+  if(total>0){rt.classList.add('on');document.getElementById('rtAmt').textContent='$'+total.toLocaleString();}
+}
+
+function handleFile(input){
+  if(!input.files||!input.files[0])return;
+  const file=input.files[0];
+  currentMt=file.type||'image/jpeg';
+  const reader=new FileReader();
+  reader.onload=async e=>{
+    const comp=await compress(e.target.result);
+    currentImg=comp;
+    document.getElementById('previewImg').src=comp;
+    document.getElementById('previewImg').style.display='block';
+    document.getElementById('uploadPH').style.display='none';
+    document.getElementById('uploadZone').classList.add('has-image');
+    document.getElementById('analyzeBtn').disabled=false;
+  };
+  reader.readAsDataURL(file);
+}
+
+function compress(dataUrl,max=900){
+  return new Promise(resolve=>{
+    const img=new Image();
+    img.onload=()=>{
+      let w=img.width,h=img.height;
+      if(w>max||h>max){
+        if(w>h){h=Math.round(h*max/w);w=max;}
+        else{w=Math.round(w*max/h);h=max;}
+      }
+      const c=document.createElement('canvas');
+      c.width=w;c.height=h;
+      c.getContext('2d').drawImage(img,0,0,w,h);
+      resolve(c.toDataURL('image/jpeg',0.75));
+    };
+    img.src=dataUrl;
+  });
+}
+
+async function analyzeItem(){
+  if(!currentImg)return;
+  if(!isPaid&&freeUsed>=FREE_LIMIT){showPaywall();return;}
+
+  document.getElementById('analyzeCtrl').classList.add('hidden');
+  document.getElementById('scanStatus').classList.add('active');
+  document.getElementById('scanOverlay').classList.add('active');
+
+  let mi=0;
+  const msgEl=document.getElementById('scanMsg');
+  const ticker=setInterval(()=>{mi=(mi+1)%MSGS.length;msgEl.textContent=MSGS[mi];},1800);
+
+  try{
+    const b64=currentImg.split(',')[1];
+    const ctx=isBaby
+      ? 'Baby/kids item — prioritize pass to siblings/friends/Buy Nothing, then children charities'
+      : 'Category: '+currentCat;
+
+    const res=await fetch('/api/analyze',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        session_id:sid,
+        image_data:b64,
+        media_type:'image/jpeg',
+        room:currentCat+'. '+ctx
+      })
+    });
+
+    clearInterval(ticker);
+    document.getElementById('scanOverlay').classList.remove('active');
+    document.getElementById('scanStatus').classList.remove('active');
+
+    if(res.status===402){showPaywall();return;}
+    if(!res.ok){
+      const err=await res.text();
+      throw new Error(err);
+    }
+
+    const data=await res.json();
+    currentResult=data.result;
+    freeUsed=data.scans_used;
+    localStorage.setItem('kss_free',freeUsed);
+    if(data.is_paid){isPaid=true;localStorage.setItem('kss_paid','true');}
+    updateFreeUI();
+
+    if(freeUsed===1&&!emailDone)setTimeout(openEmail,1200);
+    showResult(data.result);
+
+  }catch(err){
+    clearInterval(ticker);
+    document.getElementById('scanOverlay').classList.remove('active');
+    document.getElementById('scanStatus').classList.remove('active');
+    document.getElementById('analyzeCtrl').classList.remove('hidden');
+    console.error('Analyze error:',err);
+    alert('Something went wrong — please try again. ('+err.message+')');
+  }
+}
+
+function showResult(r){
+  showScreen('screenResult');
+  const dec=(r.decision||'donate').toLowerCase();
+  const bb=document.getElementById('babyBadge');
+  r.baby_item?bb.classList.remove('hidden'):bb.classList.add('hidden');
+  document.getElementById('decCard').className='dec-card '+dec;
+  document.getElementById('decPill').className='dec-pill '+dec;
+  const labels={sell:'Sell this',donate:'Donate',pass:'Pass it on',keep:'Keep it',trash:'Let it go'};
+  document.getElementById('decPill').textContent=labels[dec]||dec;
+  document.getElementById('decName').textContent=r.item_name||'This item';
+  document.getElementById('decReason').textContent=r.reasoning||'';
+
+  ['sellBlock','donateBlock','passBlock','keepBlock','trashBlock'].forEach(id=>
+    document.getElementById(id).classList.add('hidden')
+  );
+
+  if(dec==='sell'){
+    document.getElementById('sellBlock').classList.remove('hidden');
+    const price=Math.round(Number(r.suggested_price)||Number(r.estimated_value)||0);
+    countUp(document.getElementById('priceDisplay'),price,900);
+    document.getElementById('condDisplay').textContent='Condition: '+(r.condition||'good');
+    document.getElementById('platformDisplay').textContent=r.sell_platform||'Facebook Marketplace';
+    document.getElementById('platformHint').textContent=r.platform_hint||'';
+    document.getElementById('listingBox').innerHTML='<strong>'+(r.listing_title||'')+'</strong>'+(r.listing_description||'');
+    const cb=document.getElementById('copyBtn');cb.textContent='Copy listing to clipboard';cb.classList.remove('done');
+  }else if(dec==='donate'){
+    document.getElementById('donateBlock').classList.remove('hidden');
+    document.getElementById('donateOrg').textContent=r.donate_to||'Goodwill';
+    document.getElementById('donateWhy').textContent=r.donate_to_why||'';
+    const dl=document.getElementById('donateLink');
+    if(r.donate_address_tip){
+      dl.textContent=r.donate_address_tip;dl.style.display='block';
+      dl.href='https://maps.google.com/?q='+encodeURIComponent((r.donate_to||'Goodwill')+' near me');
+    }else{dl.style.display='none';}
+  }else if(dec==='pass'){
+    document.getElementById('passBlock').classList.remove('hidden');
+    document.getElementById('passTo').textContent=r.pass_suggestion||'A family member or friend';
+    document.getElementById('passNote').textContent=r.pass_note||'';
+    document.getElementById('buyNothingCard').style.display=r.baby_item?'block':'none';
+  }else if(dec==='keep'){
+    document.getElementById('keepBlock').classList.remove('hidden');
+  }else{
+    document.getElementById('trashBlock').classList.remove('hidden');
+  }
+
+  const nb=document.getElementById('nextBtn');
+  if(!isPaid&&freeUsed>=FREE_LIMIT){
+    nb.textContent='Unlock to scan more — $9.99';
+    nb.onclick=()=>{if(currentResult)items.push({...currentResult,cat:currentCat,isBaby});showPaywall();};
+  }else{
+    nb.textContent='Add to list & scan another';
+    nb.onclick=addAndContinue;
+  }
+}
+
+function countUp(el,target,dur=900){
+  const start=Date.now();el.textContent='$0';
+  const t=setInterval(()=>{
+    const p=Math.min((Date.now()-start)/dur,1),e=1-Math.pow(1-p,3);
+    el.textContent='$'+Math.round(target*e).toLocaleString();
+    if(p>=1){clearInterval(t);el.textContent='$'+target.toLocaleString();}
+  },16);
+}
+
+function copyListing(){
+  if(!currentResult)return;
+  const price=Math.round(Number(currentResult.suggested_price)||0);
+  const txt=(currentResult.listing_title||'')+'\n\n'+(currentResult.listing_description||'')+'\n\nAsking: $'+price+'\n\nPosted with KeepSellShare';
+  navigator.clipboard.writeText(txt).then(()=>{
+    const b=document.getElementById('copyBtn');b.textContent='Copied!';b.classList.add('done');
+    setTimeout(()=>{b.textContent='Copy listing to clipboard';b.classList.remove('done');},2500);
+  }).catch(()=>alert('Please select and copy the text manually'));
+}
+
+function addAndContinue(){
+  if(currentResult)items.push({...currentResult,cat:currentCat,isBaby});
+  resetScanner();showScreen('screenScan');updateFreeUI();
+}
+
+function resetScanner(){
+  currentImg=null;currentResult=null;
+  document.getElementById('previewImg').style.display='none';
+  document.getElementById('previewImg').src='';
+  document.getElementById('uploadPH').style.display='block';
+  document.getElementById('uploadZone').classList.remove('has-image');
+  document.getElementById('analyzeBtn').disabled=true;
+  document.getElementById('fileInput').value='';
+  document.getElementById('analyzeCtrl').classList.remove('hidden');
+  document.getElementById('scanStatus').classList.remove('active');
+  document.getElementById('scanOverlay').classList.remove('active');
+}
+
+function showPaywall(){
+  const total=items.filter(i=>(i.decision||'').toLowerCase()==='sell')
+    .reduce((s,i)=>s+Math.round(Number(i.suggested_price)||Number(i.estimated_value)||0),0);
+  const d='$'+total.toLocaleString();
+  document.getElementById('pwAmt').textContent=d;
+  document.getElementById('pwHero').textContent=d;
+  showScreen('screenPaywall');
+}
+
+async function startCheckout(){
+  const total=items.filter(i=>(i.decision||'').toLowerCase()==='sell')
+    .reduce((s,i)=>s+Math.round(Number(i.suggested_price)||Number(i.estimated_value)||0),0);
+  try{
+    const res=await fetch('/api/checkout',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({session_id:sid,found_value:total})
+    });
+    const data=await res.json();
+    if(data.dev_mode){
+      isPaid=true;localStorage.setItem('kss_paid','true');updateFreeUI();
+      flash('Unlocked! Unlimited scans ready.');
+      resetScanner();showScreen('screenScan');
+    }else if(data.url){window.location.href=data.url;}
+  }catch(e){alert('Payment unavailable — please try again.');}
+}
+
+function viewSummary(){
+  if(currentResult&&!items.includes(currentResult))items.push({...currentResult,cat:currentCat,isBaby});
+  renderSummary();showScreen('screenSummary');
+}
+
+function renderSummary(){
+  const sell=items.filter(i=>(i.decision||'').toLowerCase()==='sell');
+  const total=sell.reduce((s,i)=>s+Math.round(Number(i.suggested_price)||Number(i.estimated_value)||0),0);
+  countUp(document.getElementById('sumTotal'),total,1200);
+  document.getElementById('sumMeta').textContent=currentCat+' · '+items.length+' item'+(items.length!==1?'s':'')+' scanned';
+  document.getElementById('bSell').textContent=sell.length;
+  document.getElementById('bDonate').textContent=items.filter(i=>(i.decision||'').toLowerCase()==='donate').length;
+  document.getElementById('bPass').textContent=items.filter(i=>(i.decision||'').toLowerCase()==='pass').length;
+  document.getElementById('bKeep').textContent=items.filter(i=>(i.decision||'').toLowerCase()==='keep').length;
+  document.getElementById('bTrash').textContent=items.filter(i=>(i.decision||'').toLowerCase()==='trash').length;
+  document.getElementById('bBaby').textContent=items.filter(i=>i.isBaby||i.baby_item).length;
+  const list=document.getElementById('itemList');
+  if(!items.length){list.innerHTML='<div style="padding:1.5rem;text-align:center;color:#ccc;font-size:15px">No items scanned yet</div>';return;}
+  list.innerHTML=items.map(i=>{
+    const dec=(i.decision||'').toLowerCase();
+    const val=dec==='sell'
+      ?'<div class="ival">$'+Math.round(Number(i.suggested_price)||Number(i.estimated_value)||0)+'</div>'
+      :'<span class="idec '+dec+'">'+dec+'</span>';
+    const meta=dec==='sell'?(i.sell_platform||''):dec==='donate'?(i.donate_to||''):dec==='pass'?(i.pass_suggestion||''):(i.condition||'');
+    return '<div class="item-row"><div><div class="iname">'+(i.item_name||'Item')+'</div><div class="imeta">'+meta+'</div></div>'+val+'</div>';
+  }).join('');
+  document.getElementById('scTotal').textContent='$'+total.toLocaleString();
+  document.getElementById('scRoom').textContent=currentCat+' · '+items.length+' items';
+}
+
+function shareResults(){
+  const total=items.filter(i=>(i.decision||'').toLowerCase()==='sell')
+    .reduce((s,i)=>s+Math.round(Number(i.suggested_price)||Number(i.estimated_value)||0),0);
+  const txt='Just sorted my '+currentCat+' with KeepSellShare and found $'+total.toLocaleString()+' in stuff I can sell! '+items.length+' items sorted in minutes. Try it free at keepsellshare.com';
+  if(navigator.share){navigator.share({text:txt}).catch(()=>{});}
+  else{navigator.clipboard.writeText(txt).then(()=>alert('Copied! Paste wherever you like.')).catch(()=>alert(txt));}
+}
+
+function openEmail(){document.getElementById('emailSheet').classList.add('open');document.getElementById('sheetOverlay').classList.add('open');}
+function closeEmail(){document.getElementById('emailSheet').classList.remove('open');document.getElementById('sheetOverlay').classList.remove('open');}
+async function submitEmail(){
+  const email=document.getElementById('emailInput').value.trim();
+  if(!email||!email.includes('@')){alert('Please enter a valid email');return;}
+  await fetch('/api/email',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({session_id:sid,email})}).catch(()=>{});
+  emailDone=true;localStorage.setItem('kss_ed','true');
+  closeEmail();flash('Done! Check your inbox soon.');
+}
+
+function flash(msg){
+  const el=document.createElement('div');el.className='flash';el.textContent=msg;
+  document.body.appendChild(el);setTimeout(()=>el.remove(),2200);
+}
+
+function showDemo(){
+  currentResult={
+    item_name:"Carter's Baby Onesies (6-12mo, set of 5)",
+    condition:'excellent',decision:'pass',baby_item:true,
+    reasoning:"These look barely worn and in great shape. Passing them on to a friend or sibling with a new baby is the perfect move — they'll get used right away.",
+    pass_suggestion:"A friend or sibling with a baby, or your local Buy Nothing group",
+    pass_note:"Baby clothes go so fast — someone nearby will be so grateful for these.",
+    estimated_value:0,suggested_price:0,sell_platform:'',platform_hint:'',
+    listing_title:'',listing_description:'',
+    donate_to:'',donate_to_why:'',donate_address_tip:''
+  };
+  showResult(currentResult);
+}
+
+init();
+</script>
+</body>
+</html>
