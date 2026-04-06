@@ -8,7 +8,7 @@ const app = express();
 
 // Stripe webhook needs raw body — must be before json middleware
 app.use('/api/webhook', express.raw({ type: 'application/json' }));
-app.use(express.json({ limit: '15mb' }));
+app.use(express.json({ limit: '25mb' }));
 app.use(express.static(path.join(__dirname, 'www')));
 
 // ─── In-memory session store (fine for MVP, add Redis later for scale) ────────
